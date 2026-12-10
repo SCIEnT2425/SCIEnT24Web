@@ -1,0 +1,547 @@
+.workshops-page {
+  min-height: 100vh;
+  width: 100%;
+  max-width: 100%;
+  display: flex;
+  flex-direction: column;
+  overflow: clip;
+  background: #000;
+  color: #fff;
+}
+
+.workshops-page,
+.workshops-page * {
+  box-sizing: border-box;
+}
+
+.workshops-content {
+  position: relative;
+  flex: 1;
+  isolation: isolate;
+  overflow: clip;
+  min-height: 0;
+  padding: 64px 24px 88px;
+  background: #0a0a0c;
+}
+
+/* Corner decoration (design reference: dark page with yellow
+   glows and brushed rings in the top-right and bottom-left corners) */
+.workshops-ambient-glow {
+  position: absolute;
+  z-index: -2;
+  width: 46rem;
+  height: 46rem;
+  border-radius: 50%;
+  background: rgba(249, 194, 3, 0.4);
+  filter: blur(140px);
+  pointer-events: none;
+}
+
+.workshops-ambient-glow-top {
+  top: -30rem;
+  right: -26rem;
+}
+
+.workshops-ambient-glow-bottom {
+  bottom: -30rem;
+  left: -26rem;
+}
+
+.workshops-ring {
+  position: absolute;
+  z-index: -1;
+  border-radius: 50%;
+  border: 14px solid rgba(249, 194, 3, 0.55);
+  pointer-events: none;
+}
+
+.workshops-ring-top {
+  top: -110px;
+  right: -60px;
+  width: 300px;
+  height: 300px;
+}
+
+.workshops-ring-top-small {
+  top: -60px;
+  right: 230px;
+  width: 140px;
+  height: 140px;
+  border-width: 8px;
+  border-color: rgba(249, 194, 3, 0.35);
+}
+
+.workshops-ring-bottom {
+  bottom: -150px;
+  left: -90px;
+  width: 340px;
+  height: 340px;
+}
+
+.workshops-ring-bottom-dotted {
+  bottom: 60px;
+  left: -120px;
+  width: 360px;
+  height: 360px;
+  border: 3px dotted rgba(249, 194, 3, 0.45);
+}
+
+.workshops-hero {
+  position: relative;
+  max-width: 640px;
+  text-align: center;
+  margin: 0 auto 36px;
+}
+
+.workshops-hero-icon {
+  width: 56px;
+  height: 56px;
+  margin-bottom: 20px;
+  color: #f9c203;
+}
+
+.workshops-hero h1 {
+  margin: 0 0 12px;
+  color: #f9c203;
+  font-size: clamp(2.75rem, 7vw, 4.5rem);
+  font-weight: 900;
+  letter-spacing: -0.04em;
+}
+
+.workshops-hero p {
+  margin: 0;
+  color: rgba(249, 194, 3, 0.85);
+  font-size: clamp(1.1rem, 2.5vw, 1.4rem);
+}
+
+.workshops-hero span {
+  display: block;
+  margin-top: 10px;
+  color: rgba(255, 255, 255, 0.7);
+  font-size: 0.95rem;
+  line-height: 1.6;
+}
+
+.workshops-perks {
+  display: flex;
+  width: fit-content;
+  align-items: center;
+  gap: 8px;
+  margin: 20px auto 0;
+  padding: 8px 16px;
+  border: 1px solid rgba(249, 194, 3, 0.4);
+  border-radius: 999px;
+  background: rgba(249, 194, 3, 0.08);
+  color: #f9c203;
+  font-size: 0.95rem;
+  font-weight: 700;
+}
+
+.workshops-register-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 28px;
+  padding: 12px 26px;
+  border-radius: 999px;
+  background: #f9c203;
+  color: #000;
+  font-weight: 800;
+  text-decoration: none;
+  box-shadow: 0 12px 32px rgba(249, 194, 3, 0.2);
+  transition: transform 180ms ease, box-shadow 180ms ease;
+}
+
+.workshops-register-button:hover,
+.workshops-register-button:focus-visible {
+  transform: translateY(-2px);
+  color: #000;
+  box-shadow: 0 16px 40px rgba(249, 194, 3, 0.3);
+  outline: none;
+}
+
+.workshops-grid {
+  position: relative;
+  width: min(100%, 1040px);
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.workshops-card {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid rgba(249, 194, 3, 0.28);
+  border-radius: 16px;
+  background: rgba(12, 12, 12, 0.88);
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.3);
+  transition: transform 180ms ease, border-color 180ms ease, box-shadow 180ms ease;
+}
+
+.workshops-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(249, 194, 3, 0.55);
+  box-shadow: 0 20px 48px rgba(249, 194, 3, 0.08);
+}
+
+.workshops-card-body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 20px 22px 22px;
+}
+
+.workshops-card-label {
+  color: #f9c203;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.workshops-card h2 {
+  margin: 6px 0 8px;
+  color: #fff;
+  font-size: 1.35rem;
+  font-weight: 800;
+}
+
+.workshops-card p {
+  flex: 1;
+  margin: 0;
+  color: rgba(255, 255, 255, 0.65);
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+
+.workshops-howto {
+  width: min(100%, 1040px);
+  margin: 40px auto 0;
+  padding: 24px;
+  border: 1px solid rgba(249, 194, 3, 0.18);
+  border-radius: 16px;
+  background: rgba(12, 12, 12, 0.6);
+  text-align: center;
+}
+
+.workshops-howto h2 {
+  margin: 0 0 8px;
+  color: #f9c203;
+  font-size: 1.2rem;
+  font-weight: 800;
+}
+
+.workshops-howto p {
+  margin: 0;
+  color: rgba(255, 255, 255, 0.7);
+  line-height: 1.6;
+}
+
+.workshops-form {
+  width: min(100%, 680px);
+  min-height: 520px;
+  margin: 52px auto 0;
+  padding: 20px 14px;
+  border: 1px solid rgba(249, 194, 3, 0.28);
+  border-radius: 20px;
+  background: linear-gradient(145deg, rgba(18, 18, 18, 0.96), rgba(8, 8, 8, 0.96));
+  box-shadow: 0 24px 70px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.04);
+  margin-top: 36px;
+  scroll-margin-top: 112px;
+}
+
+.workshops-form h2 {
+  margin: 0 0 8px;
+  color: #fff;
+  font-size: 1.55rem;
+  text-align: center;
+}
+
+.workshops-form h2::after {
+  content: "";
+  display: block;
+  width: 54px;
+  height: 3px;
+  margin: 12px auto 24px;
+  border-radius: 999px;
+  background: #f9c203;
+}
+
+.workshops-form-fields {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+}
+
+.workshops-form-fields label,
+.workshops-form-fields fieldset {
+  color: rgba(255, 255, 255, 0.9);
+  font-size: 0.92rem;
+  font-weight: 700;
+}
+
+.workshops-form-fields label {
+  display: grid;
+  gap: 8px;
+}
+
+.workshops-field-note {
+  color: rgba(255, 255, 255, 0.48);
+  font-size: 0.8rem;
+  font-weight: 500;
+}
+
+.workshops-form-fields input,
+.workshops-form-fields select {
+  width: 100%;
+  min-height: 48px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.055);
+  color: #fff;
+  padding: 11px 13px;
+  outline: none;
+  transition: border-color 160ms ease, background 160ms ease, box-shadow 160ms ease;
+}
+
+.workshops-form-fields input::placeholder {
+  color: rgba(255, 255, 255, 0.35);
+}
+
+.workshops-form-fields input:focus,
+.workshops-form-fields select:focus {
+  border-color: #f9c203;
+  background: rgba(249, 194, 3, 0.055);
+  box-shadow: 0 0 0 3px rgba(249, 194, 3, 0.1);
+}
+
+.workshops-form-fields select option {
+  background: #141414;
+  color: #fff;
+}
+
+.workshops-form-fields fieldset {
+  margin-top: 6px;
+  border: 0;
+  padding: 0;
+}
+
+.workshops-form-fields legend {
+  width: 100%;
+  margin-bottom: 12px;
+}
+
+.workshops-form-fields legend span {
+  margin-left: 6px;
+  color: #f9c203;
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+.workshops-options {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 9px;
+}
+
+.workshops-form-fields .workshops-option {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  min-height: 48px;
+  padding: 10px 13px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.035);
+  cursor: pointer;
+  font-weight: 600;
+  transition: border-color 160ms ease, background 160ms ease, transform 160ms ease;
+}
+
+.workshops-form-fields .workshops-option:hover {
+  border-color: rgba(249, 194, 3, 0.48);
+  background: rgba(249, 194, 3, 0.055);
+  transform: translateX(3px);
+}
+
+.workshops-option input {
+  width: 18px;
+  min-height: 18px;
+  accent-color: #f9c203;
+}
+
+.workshops-submit,
+.workshops-success button {
+  justify-self: stretch;
+  min-width: 0;
+  margin-top: 6px;
+  border: 0;
+  border-radius: 10px;
+  background: #f9c203;
+  color: #000;
+  padding: 14px 24px;
+  font-weight: 900;
+  box-shadow: 0 12px 30px rgba(249, 194, 3, 0.16);
+  transition: transform 160ms ease, box-shadow 160ms ease;
+}
+
+.workshops-submit:hover:not(:disabled),
+.workshops-success button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 16px 36px rgba(249, 194, 3, 0.24);
+}
+
+.workshops-submit:disabled {
+  opacity: 0.65;
+  cursor: wait;
+}
+
+.workshops-form-error {
+  margin: 0;
+  color: #ff7b7b;
+  text-align: center;
+}
+
+.workshops-success {
+  display: grid;
+  justify-items: center;
+  padding: 18px 0 4px;
+  text-align: center;
+  color: #fff;
+  min-height: 220px;
+  align-content: center;
+}
+
+.workshops-success strong {
+  color: #f9c203;
+  font-size: 1.2rem;
+}
+
+.workshops-success p {
+  color: rgba(255, 255, 255, 0.72);
+}
+
+.workshops-submit-target {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  border: 0;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.workshops-date {
+  width: fit-content;
+  margin: 14px auto 0 !important;
+  padding: 8px 14px;
+  border: 1px solid rgba(249, 194, 3, 0.35);
+  border-radius: 999px;
+  background: rgba(249, 194, 3, 0.08);
+  color: #f9c203 !important;
+  font-size: 0.95rem !important;
+  font-weight: 800;
+}
+
+.workshops-contacts {
+  width: min(100%, 680px);
+  margin: 24px auto 0;
+  text-align: center;
+}
+
+.workshops-contacts > p {
+  margin: 0 0 10px;
+  color: rgba(255, 255, 255, 0.72);
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+
+.workshops-contact-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.workshops-contact {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  padding: 12px 14px;
+  border: 1px solid rgba(249, 194, 3, 0.24);
+  border-radius: 12px;
+  background: rgba(249, 194, 3, 0.055);
+  color: #fff;
+  text-align: left;
+}
+
+.workshops-contact-role {
+  color: #f9c203;
+  font-size: 0.72rem;
+  font-weight: 900;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.workshops-contact strong {
+  font-size: 0.95rem;
+}
+
+.workshops-contact > span:last-child {
+  color: rgba(255, 255, 255, 0.72);
+  font-size: 0.88rem;
+  white-space: nowrap;
+}
+
+@media (max-width: 900px) {
+  .workshops-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 700px) {
+  .workshops-form {
+    padding: 24px 16px;
+  }
+
+  .workshops-form-fields {
+    grid-template-columns: 1fr;
+  }
+
+  .workshops-options {
+    display: grid;
+  }
+}
+
+@media (max-width: 600px) {
+  .workshops-ring-top-small,
+  .workshops-ring-bottom-dotted {
+    display: none;
+  }
+
+  .workshops-ring-top,
+  .workshops-ring-bottom {
+    width: 200px;
+    height: 200px;
+    border-width: 10px;
+  }
+
+  .workshops-content {
+    padding: 56px 18px 72px;
+  }
+
+  .workshops-hero {
+    margin-bottom: 40px;
+  }
+
+  .workshops-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .workshops-form {
+    padding: 12px;
+  }
+}

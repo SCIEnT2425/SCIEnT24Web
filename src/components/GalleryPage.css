@@ -1,0 +1,77 @@
+.headgallery {
+  text-align: center;
+    font-size: 5vh;
+    padding-top: 11vh;
+}
+.group:hover .hidden {
+  display: block;
+}
+
+.group img {
+  transition: transform 0.5s ease;
+  object-fit: contain;
+}
+
+.group:hover img {
+  transform: scale(1.05);
+}
+.abc{
+  color: aliceblue;
+}
+
+
+
+/* Dots for slide selection should be spaced appropriately */
+.gallery-dots {
+  display: flex;
+  justify-content: center;
+  padding-top: 10px;
+}
+
+/* Media Queries */
+
+
+/* For screens smaller than 768px */
+@media (max-width: 768px) {
+ 
+  /* Reduce the size of the navigation arrows on smaller screens */
+  .gallery-arrow {
+    padding: 0.25rem;
+    font-size: 1rem;
+  }
+}
+
+/* For screens smaller than 480px (mobile) */
+@media (max-width: 480px) {
+  .headgallery {
+    font-size: 3.2vh; /* More compact heading */
+    padding-top: 6vh;
+  }
+
+  .group img {
+    max-width: 100%;
+    height: auto;  /* Maintain aspect ratio */
+  }
+
+  .abc {
+    font-size: 0.9rem; /* Adjust text size */
+    line-height: 1.4;
+  }
+
+  .gallery-dots {
+    gap: 4px; /* Reduce spacing for small screens */
+    padding-top: 6px;
+  }
+
+  /* Center gallery items better on mobile */
+  .group {
+    display: flex;
+    justify-content: center;
+  }
+
+  /* Make arrows more touch-friendly */
+  .gallery-arrow {
+    padding: 0.25rem 0.5rem;
+    font-size: 0.9rem;
+  }
+}

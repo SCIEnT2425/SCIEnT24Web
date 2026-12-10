@@ -1,0 +1,40 @@
+# Dependencies
+node_modules/
+server/node_modules/
+
+# Build and Production
+build/
+dist/
+*.log
+
+# Environment and Secrets
+.env
+.env.*
+!.env.example
+server/.env
+server/env
+credentials.json
+*service-account*.json
+*serviceAccount*.json
+firebase-adminsdk*.json
+
+# IDE & OS Files
+.idea/
+.vscode/
+.DS_Store
+*.swp
+*.swo
+implementation_plan.md
+
+# Seed Files & Scripts
+server/data/deputy_managers_26_27.json
+server/clubsData.json
+
+
+# Deploy bundle
+deploy/
+
+# Firebase / Cloud Run deploy
+.firebase/
+server/cloudrun.env.yaml
+server/resized-photo-urls.json

@@ -1,0 +1,199 @@
+
+/* Mission- vission start */
+.card-container {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: stretch;
+  background-color: black;
+  z-index: 2;
+  gap: 2rem;
+  padding: 3rem 1rem;
+}
+.card, .Mission_card {
+  position: relative;
+  width: 100%;
+  max-width: 450px;
+  min-height: 500px;
+  border-radius: 35px;
+  overflow: hidden;
+  color: white;
+  font-family: Arial, sans-serif;
+}
+.Mission_card img, .card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+.overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(to bottom, #ffcb00, #9fb74988);
+  padding: 2rem;
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+}
+.overlay h2 {
+  margin: 1rem 0;
+  font-size: 28px;
+  font-weight: 600;
+  color: #2e2e2e;
+}
+.overlay p {
+  margin: 0.5rem 0;
+  font-weight: 600;
+  text-align: justify;
+  line-height: 1.4;
+  color: black;
+  font-size: 18px;
+}
+/* Initiative container  */
+.initiative-container {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 2rem;
+  background: black;
+  color: #ffffff;
+  padding: 3rem 1rem;
+  overflow: hidden;
+}
+.container-ini {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+.yr {
+  font-size: 112px;
+  font-weight: 600;
+  line-height: 1;
+}
+.vertical-text {
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  font-size: 78px;
+  font-weight: 500;
+  color: #c1d638;
+}
+.horizontal-text {
+  font-size: 65px;
+  font-weight: 700;
+  line-height: 1.1;
+  color: rgb(173, 231, 39);
+}
+.content-column {
+  max-width: 740px;
+  height: auto;
+  padding: 1rem;
+  line-height: 1.6;
+}
+.content-column p {
+  font-size: 18px;
+  margin: 1rem 0;
+  text-align: justify;
+}
+/* number container */
+
+.box {
+  background: white;
+  height: auto;
+  min-height: 200px;
+  width: 100%;
+  max-width: 300px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  border-radius: 33px;
+  margin: 40px 20px;
+  padding: 24px 16px;
+  background: #ffefb0;
+}
+.no-container1 {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+.count {
+  font-size: 85px;
+  font-weight: 600;
+}
+.box p {
+  padding: 10px;
+  font-size: 24px;
+  font-weight: 600;
+}
+
+
+
+@media screen and (max-width: 1024px){
+  .banner { height: 61vh; }
+  .heading { font-size: 6.5vw; }
+  .desc { font-size: 3vw; }
+  .overlay h2 { font-size: 26px; }
+  .overlay p { font-size: 15px; }
+  .horizontal-text { font-size: 58px; line-height: 1.1; }
+  .yr { font-size: 95px; }
+  .vertical-text { font-size: 68px; }
+  .content-column p { font-size: 16px; }
+}
+
+@media screen and (max-width: 768px){
+  .banner { height: 61vh; }
+  .heading { font-size: 9.5vw; }
+  .desc { font-size: 3.7vw; }
+  .overlay h2 { font-size: 24px; }
+  .overlay p { font-size: 14px; }
+  .horizontal-text { font-size: 48px; }
+  .yr { font-size: 80px; }
+  .vertical-text { font-size: 56px; }
+  .content-column p { font-size: 15px; }
+  .box { max-width: 250px; margin: 24px 12px; }
+  .count { font-size: 65px; }
+  .box p { font-size: 20px; }
+}
+
+@media screen and (max-width: 480px) {
+  .banner {
+    height: 60vh;
+    background-size: cover;
+  }
+  .heading {
+    font-size: 24px;
+    font-weight: 700;
+  }
+  .desc { font-size: 16px; }
+  .card, .Mission_card { min-height: 400px; }
+  .overlay h2 { font-size: 22px; margin: 0.5rem 0; }
+  .overlay p { font-size: 14px; }
+  .horizontal-text { font-size: 38px; }
+  .yr { font-size: 65px; }
+  .vertical-text { font-size: 45px; }
+  .content-column p { font-size: 14px; }
+  .box { max-width: 220px; min-height: 160px; margin: 16px 8px; padding: 16px 12px; border-radius: 24px; }
+  .count { font-size: 50px; }
+  .box p { font-size: 16px; }
+  .no-container1 { gap: 0; }
+}
+
+@media screen and (max-width: 370px) {
+  .horizontal-text { font-size: 28px; }
+  .yr { font-size: 48px; }
+  .vertical-text { font-size: 34px; }
+  .content-column p { font-size: 13px; }
+  .initiative-container { gap: 1rem; padding: 2rem 0.5rem; }
+  .container-ini { gap: 0.5rem; }
+  .card, .Mission_card { min-height: 340px; }
+  .overlay h2 { font-size: 20px; }
+  .overlay p { font-size: 13px; }
+}
+

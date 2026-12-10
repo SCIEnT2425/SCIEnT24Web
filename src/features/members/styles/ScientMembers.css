@@ -1,0 +1,71 @@
+/* ScientMembers.css */
+
+/* 3D Flip Helpers */
+.perspective {
+  perspective: 1000px;
+}
+
+.transform-style-3d {
+  transform-style: preserve-3d;
+}
+
+.backface-hidden {
+  backface-visibility: hidden;
+}
+
+.rotate-y-180 {
+  transform: rotateY(180deg);
+}
+
+/* Members Grid Responsive Layout */
+.membersGrid {
+  display: grid;
+  justify-items: center;
+  grid-template-columns: repeat(1, minmax(0, 1fr));
+  gap: 2.5rem 2rem;
+  width: 100%;
+}
+.tabs {
+  width: auto;
+}
+
+/* Tablets */
+@media (min-width: 768px) {
+  .membersGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* Laptops / desktops */
+@media (min-width: 1024px) {
+  .membersGrid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .tabs {
+    width: auto;
+  }
+  .Admins {
+    box-sizing: border-box;
+    display: flex;
+    padding: auto auto;
+    justify-content: space-around;
+  }
+}
+
+/* Larger screens */
+@media (min-width: 1280px) {
+  .membersGrid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+/* Department tabs reuse the navbar's GooeyNav; let them wrap and centre on narrow screens */
+.teamTabs .gooey-nav-container nav {
+  justify-content: center;
+}
+
+.teamTabs .gooey-nav-container nav ul {
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5em;
+}

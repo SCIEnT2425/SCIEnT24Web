@@ -1,0 +1,503 @@
+/* Particle "INVENTORY" title (components/ParticleText): the box sets the
+   canvas size, so keep it modest; the text scales down to fit narrow screens */
+.inventory-title {
+  width: 100%;
+  max-width: 1200px;
+  height: clamp(150px, 22vw, 230px);
+  margin: 0 0 16px;
+  padding: 0 16px;
+  box-sizing: border-box;
+}
+
+.inventory-title .particle-text {
+  min-height: 0;
+}
+
+/* Page container */
+.inventorypage {
+  padding-top: 10vh;
+  padding-bottom: 50px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-height: 100vh;
+  background-color: #1a1a1a;
+}
+
+/* ========== Search & Filter Section ========== */
+.inventory-search-section {
+  width: 100%;
+  max-width: 800px;
+  margin: 0 auto 40px auto;
+  padding: 0 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+}
+
+/* Search Input Wrapper */
+.inventory-search-wrapper {
+  position: relative;
+  width: 100%;
+  max-width: 600px;
+}
+
+.inventory-search-icon {
+  position: absolute;
+  left: 16px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: rgba(255, 215, 0, 0.6);
+  pointer-events: none;
+  transition: color 0.3s ease;
+}
+
+.inventory-search-input {
+  width: 100%;
+  padding: 14px 44px 14px 48px;
+  background: rgba(42, 42, 42, 0.8);
+  backdrop-filter: blur(12px);
+  border: 2px solid rgba(255, 215, 0, 0.2);
+  border-radius: 12px;
+  color: #fff;
+  font-size: 16px;
+  font-family: inherit;
+  outline: none;
+  transition: all 0.3s ease;
+  box-sizing: border-box;
+}
+
+.inventory-search-input::placeholder {
+  color: rgba(255, 255, 255, 0.4);
+}
+
+.inventory-search-input:focus {
+  border-color: rgba(255, 215, 0, 0.6);
+  box-shadow: 0 0 20px rgba(255, 215, 0, 0.15),
+    0 0 40px rgba(255, 215, 0, 0.05);
+  background: rgba(42, 42, 42, 0.95);
+}
+
+.inventory-search-input:focus ~ .inventory-search-icon,
+.inventory-search-wrapper:hover .inventory-search-icon {
+  color: rgba(255, 215, 0, 0.9);
+}
+
+/* Clear button inside search */
+.inventory-search-clear {
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: rgba(255, 255, 255, 0.1);
+  border: none;
+  color: rgba(255, 255, 255, 0.6);
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  cursor: pointer;
+  font-size: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s ease;
+}
+
+.inventory-search-clear:hover {
+  background: rgba(255, 215, 0, 0.3);
+  color: #ffd700;
+}
+
+/* Category Filter Buttons */
+.inventory-category-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: center;
+  width: 100%;
+  max-width: 700px;
+}
+
+.inventory-category-btn {
+  padding: 8px 18px;
+  background: rgba(42, 42, 42, 0.7);
+  border: 1px solid rgba(255, 215, 0, 0.15);
+  border-radius: 20px;
+  color: rgba(255, 255, 255, 0.7);
+  font-size: 13px;
+  font-weight: 500;
+  font-family: inherit;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  white-space: nowrap;
+}
+
+.inventory-category-btn:hover {
+  background: rgba(255, 215, 0, 0.1);
+  border-color: rgba(255, 215, 0, 0.4);
+  color: #ffd700;
+}
+
+.inventory-category-btn.active {
+  background: linear-gradient(135deg, #ffd700 0%, #ffb300 100%);
+  border-color: #ffd700;
+  color: #1a1a1a;
+  font-weight: 700;
+  box-shadow: 0 4px 15px rgba(255, 215, 0, 0.3);
+}
+
+/* Results Info */
+.inventory-results-info {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 14px;
+  color: rgba(255, 255, 255, 0.5);
+}
+
+.inventory-clear-filters {
+  background: none;
+  border: 1px solid rgba(255, 215, 0, 0.3);
+  color: #ffd700;
+  padding: 6px 14px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-family: inherit;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.inventory-clear-filters:hover {
+  background: rgba(255, 215, 0, 0.15);
+  border-color: rgba(255, 215, 0, 0.6);
+}
+
+/* No Results State */
+.inventory-no-results {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 60px 20px;
+  color: rgba(255, 255, 255, 0.5);
+  text-align: center;
+  max-width: 500px;
+}
+
+.inventory-no-results svg {
+  color: rgba(255, 215, 0, 0.3);
+  margin-bottom: 20px;
+}
+
+.inventory-no-results h3 {
+  font-size: 22px;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.7);
+  margin: 0 0 10px 0;
+}
+
+.inventory-no-results p {
+  font-size: 15px;
+  line-height: 1.6;
+  margin: 0 0 20px 0;
+  color: rgba(255, 255, 255, 0.4);
+}
+
+.inventory-no-results .inventory-clear-filters {
+  padding: 10px 24px;
+  font-size: 14px;
+}
+
+/* Category section */
+.category-section {
+  width: 100%;
+  max-width: 1200px;
+  padding: 0 16px;
+  box-sizing: border-box;
+  margin-bottom: 60px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.inventory-credits {
+  margin: 8px 0 0;
+  font-size: 13px;
+}
+
+.inventory-credits a {
+  color: #a1a1aa;
+}
+
+.inventory-credits a:hover {
+  color: #facc15;
+}
+
+/* Category heading: yellow caps between thin rules */
+.category-title {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  width: 100%;
+  margin: 0 0 32px;
+  font-size: clamp(18px, 2.4vw, 24px);
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #facc15;
+}
+
+/* Thin rules either side of the title, as on the team page */
+.category-title::before,
+.category-title::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: rgba(250, 204, 21, 0.2);
+}
+
+/* Cards container */
+.mainbox {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr));
+  gap: 24px;
+  width: 100%;
+}
+
+/* ========== Responsive Design ========== */
+
+/* Large tablets / small laptops */
+@media (max-width: 1024px) {
+  .inventory-search-section {
+    max-width: 700px;
+  }
+
+  .inventory-search-wrapper {
+    max-width: 550px;
+  }
+
+  .inventory-category-filters {
+    max-width: 600px;
+  }
+
+  .inventory-no-results {
+    max-width: 450px;
+  }
+}
+
+/* Tablets */
+@media (max-width: 768px) {
+
+  .inventory-search-section {
+    padding: 0 16px;
+    margin: 0 auto 30px auto;
+    gap: 14px;
+  }
+
+  .inventory-search-wrapper {
+    max-width: 100%;
+  }
+
+  .inventory-search-input {
+    font-size: 15px;
+    padding: 12px 40px 12px 44px;
+    border-radius: 10px;
+  }
+
+  .inventory-search-icon {
+    left: 14px;
+    width: 18px;
+    height: 18px;
+  }
+
+  .inventory-search-clear {
+    right: 10px;
+    width: 26px;
+    height: 26px;
+    font-size: 13px;
+  }
+
+  .inventory-category-filters {
+    max-width: 100%;
+    gap: 8px;
+  }
+
+  .inventory-category-btn {
+    padding: 7px 14px;
+    font-size: 12px;
+    border-radius: 16px;
+  }
+
+  .inventory-results-info {
+    font-size: 13px;
+    gap: 10px;
+  }
+
+  .inventory-clear-filters {
+    padding: 6px 12px;
+    font-size: 12px;
+  }
+
+  .inventory-no-results {
+    padding: 50px 20px;
+    max-width: 400px;
+  }
+
+  .inventory-no-results svg {
+    width: 52px;
+    height: 52px;
+    margin-bottom: 16px;
+  }
+
+  .inventory-no-results h3 {
+    font-size: 20px;
+  }
+
+  .inventory-no-results p {
+    font-size: 14px;
+    line-height: 1.5;
+  }
+
+  .inventory-no-results .inventory-clear-filters {
+    padding: 8px 20px;
+    font-size: 13px;
+  }
+
+}
+
+/* Mobile phones */
+@media (max-width: 480px) {
+
+  .inventory-search-section {
+    padding: 0 12px;
+    margin: 0 auto 24px auto;
+    gap: 12px;
+  }
+
+  .inventory-search-input {
+    font-size: 14px;
+    padding: 11px 38px 11px 40px;
+    border-radius: 10px;
+    border-width: 1.5px;
+  }
+
+  .inventory-search-icon {
+    left: 12px;
+    width: 16px;
+    height: 16px;
+  }
+
+  .inventory-search-clear {
+    right: 8px;
+    width: 24px;
+    height: 24px;
+    font-size: 12px;
+  }
+
+  .inventory-category-filters {
+    gap: 6px;
+  }
+
+  .inventory-category-btn {
+    padding: 6px 12px;
+    font-size: 11px;
+    border-radius: 14px;
+  }
+
+  .inventory-results-info {
+    flex-direction: column;
+    gap: 8px;
+    font-size: 12px;
+    text-align: center;
+  }
+
+  .inventory-clear-filters {
+    padding: 7px 16px;
+    font-size: 12px;
+    /* Larger touch target on mobile */
+    min-height: 36px;
+  }
+
+  .inventory-no-results {
+    padding: 40px 16px;
+    max-width: 100%;
+  }
+
+  .inventory-no-results svg {
+    width: 48px;
+    height: 48px;
+    margin-bottom: 14px;
+  }
+
+  .inventory-no-results h3 {
+    font-size: 18px;
+    margin-bottom: 8px;
+  }
+
+  .inventory-no-results p {
+    font-size: 13px;
+    line-height: 1.5;
+    margin-bottom: 16px;
+  }
+
+  .inventory-no-results .inventory-clear-filters {
+    padding: 10px 22px;
+    font-size: 13px;
+    min-height: 40px;
+  }
+
+}
+
+/* Very small phones (e.g. iPhone SE, Galaxy Fold) */
+@media (max-width: 360px) {
+
+  .inventory-search-section {
+    padding: 0 10px;
+    gap: 10px;
+  }
+
+  .inventory-search-input {
+    font-size: 13px;
+    padding: 10px 34px 10px 36px;
+  }
+
+  .inventory-search-icon {
+    left: 10px;
+    width: 15px;
+    height: 15px;
+  }
+
+  .inventory-search-clear {
+    right: 6px;
+    width: 22px;
+    height: 22px;
+    font-size: 11px;
+  }
+
+  .inventory-category-filters {
+    gap: 5px;
+  }
+
+  .inventory-category-btn {
+    padding: 5px 10px;
+    font-size: 10px;
+  }
+
+  .inventory-results-info {
+    font-size: 11px;
+  }
+
+  .inventory-no-results h3 {
+    font-size: 16px;
+  }
+
+  .inventory-no-results p {
+    font-size: 12px;
+  }
+
+  .category-section {
+    margin-bottom: 40px;
+  }
+}
+

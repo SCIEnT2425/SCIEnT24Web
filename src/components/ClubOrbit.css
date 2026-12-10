@@ -1,0 +1,423 @@
+* {
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 100%;
+}
+
+.orbit {
+  position: relative;
+  float: left;
+  width: 100%;
+  overflow: hidden;
+
+}
+.logo-orbitcenter{
+  height: 40px;
+}
+
+/* Ensure all ring images use object-fit for proper scaling */
+.ring-3 li img {
+  object-fit: contain;
+  height: 55px;
+  width: 50px;
+}
+.ring-2 li img {
+  object-fit: contain;
+  height: auto;
+  width: 100%;
+  max-width: 55px;
+  max-height: 55px;
+}
+
+
+.ecell {
+  background-color: wheat;
+  height: 0.1em;
+  width: 0.9em;
+}
+
+.ring-0 li img {
+  object-fit: contain;
+}
+.orbit-icon {
+  width: 1.9em;
+  height: 1.9em;
+  line-height: 1.6em;
+  font-size: 1em;
+  color: #fff;
+  text-align: center;
+  display: block;
+  object-fit: contain;
+}
+.psi {
+  background: #a8a4a4;
+  height: 0.9em;
+  width: 0.9em;
+}
+
+/* -- Orbit Container --
+   Use CSS custom properties for orbit radii so mobile overrides
+   only need to change a few variables instead of every nth-child. */
+.orbit-wrap {
+  --ring2-radius: 5em;
+  --ring3-radius: 3.4em;
+  height: 14em;
+  list-style: none;
+  font-size: 3.3em;
+}
+.orbit-wrap > li {
+  position: absolute;
+  left: 50%;
+  top: 42%;
+  transform: translate(-50%, -50%);
+}
+
+
+.ring-0 {
+  width: 25em;
+  height: 25em;
+  -webkit-animation: clockwiseRotate 35s linear infinite;
+  animation: clockwiseRotate 35s linear infinite;
+}
+.ring-0 i {
+  -webkit-animation: counterClockwiseRotate 35s linear infinite;
+  animation: counterClockwiseRotate 35s linear infinite;
+}
+
+.ring-0 > *:nth-of-type(1) {
+  transform: rotate(95deg) translate(12.5em) rotate(-95deg);
+}
+
+.ring-0 > *:nth-of-type(2) {
+  transform: rotate(190deg) translate(12.5em) rotate(-190deg);
+}
+
+.ring-0 > *:nth-of-type(3) {
+  transform: rotate(285deg) translate(12.5em) rotate(-285deg);
+}
+
+.ring-0 > *:nth-of-type(4) {
+  transform: rotate(380deg) translate(12.5em) rotate(-380deg);
+}
+
+/* -- Ring 2: 8 items distributed using var(--ring2-radius) -- */
+.ring-2 {
+  width: 10em;
+  height: 10em;
+  -webkit-animation: clockwiseRotate 25s linear infinite;
+  animation: clockwiseRotate 25s linear infinite;
+}
+.ring-2 i {
+  -webkit-animation: counterClockwiseRotate 25s linear infinite;
+  animation: counterClockwiseRotate 25s linear infinite;
+}
+
+.ring-2 > *:nth-of-type(1) {
+  transform: rotate(47.5deg) translate(var(--ring2-radius)) rotate(-47.5deg);
+}
+
+.ring-2 > *:nth-of-type(2) {
+  transform: rotate(95deg) translate(var(--ring2-radius)) rotate(-95deg);
+}
+
+.ring-2 > *:nth-of-type(3) {
+  transform: rotate(142.5deg) translate(var(--ring2-radius)) rotate(-142.5deg);
+}
+
+.ring-2 > *:nth-of-type(4) {
+  transform: rotate(190deg) translate(var(--ring2-radius)) rotate(-190deg);
+}
+
+.ring-2 > *:nth-of-type(5) {
+  transform: rotate(237.5deg) translate(var(--ring2-radius)) rotate(-237.5deg);
+}
+
+.ring-2 > *:nth-of-type(6) {
+  transform: rotate(285deg) translate(var(--ring2-radius)) rotate(-285deg);
+}
+
+.ring-2 > *:nth-of-type(7) {
+  transform: rotate(332.5deg) translate(var(--ring2-radius)) rotate(-332.5deg);
+}
+
+.ring-2 > *:nth-of-type(8) {
+  transform: rotate(370deg) translate(var(--ring2-radius)) rotate(-380deg);
+}
+
+/* -- Ring 3: 4 items distributed using var(--ring3-radius) -- */
+.ring-3 {
+  width: 7em;
+  height: 7em;
+  -webkit-animation: clockwiseRotate 20s linear infinite;
+  animation: clockwiseRotate 20s linear infinite;
+}
+.ring-3 i {
+  -webkit-animation: counterClockwiseRotate 20s linear infinite;
+  animation: counterClockwiseRotate 20s linear infinite;
+}
+
+.ring-3 > *:nth-of-type(1) {
+  transform: rotate(90deg) translate(var(--ring3-radius)) rotate(-90deg);
+}
+
+.ring-3 > *:nth-of-type(2) {
+  transform: rotate(180deg) translate(var(--ring3-radius)) rotate(-253.3333333333deg);
+}
+
+.ring-3 > *:nth-of-type(3) {
+  transform: rotate(270deg) translate(calc(var(--ring3-radius) - 0.2em)) rotate(-380deg);
+}
+.ring-3 > *:nth-of-type(4) {
+  transform: rotate(360deg) translate(calc(var(--ring3-radius) + 0.4em)) rotate(-380deg);
+}
+
+ul[class^="ring"] {
+  border: none;
+  position: relative;
+  padding: 0;
+  border-radius: 50%;
+  list-style: none;
+  box-sizing: content-box;
+}
+
+ul[class^="ring"] li {
+  display: block;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 1.1em;
+  height: 1.1em;
+  margin: -0.8em;
+}
+
+
+.orbit-center .p1 {
+  font-size: 20px;
+  padding-bottom: 20px;
+  font-family: sans-serif;
+}
+.orbit-center p{
+  font-size: 17px;
+}
+.orbit-center {
+  font-size: 1.6rem;
+  width: fit-content;
+  height: fit-content;
+  line-height: em;
+  font-family: sans-serif;
+  font-size: 30px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-align: justified;
+
+  padding: 10px;
+  color: white;
+  text-align: center;
+  border-radius: 10%;
+}
+.orbit-center:hover .orbit-center__icon {
+  transform: rotateZ(0deg);
+}
+
+.orbit-center__icon {
+  transform: rotateZ(-360deg);
+  transition: all 300ms ease-in-out;
+}
+
+
+@-webkit-keyframes clockwiseRotate {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes clockwiseRotate {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+@-webkit-keyframes counterClockwiseRotate {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(-360deg);
+  }
+}
+@keyframes counterClockwiseRotate {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(-360deg);
+  }
+}
+
+.fa-heart-o {
+  background: #b71c1c;
+  color: white;
+}
+
+.prof {
+  display: flex;
+  color: white;
+  background: darkblue;
+  height: 0.9em;
+  width: 0.9em;
+}
+
+.thirdD {
+  object-fit: cover;
+  height: 100px;
+  width: 100px;
+}
+
+/* ===== Mobile: scale the orbit down proportionally via custom properties ===== */
+@media screen and (max-width: 768px) {
+  .orbit-wrap {
+    --ring2-radius: 3.8em;
+    --ring3-radius: 2.4em;
+    height: 10em;
+    font-size: 2.8em;
+  }
+
+  .ring-2 {
+    width: 8em;
+    height: 8em;
+  }
+
+  .ring-3 {
+    width: 5em;
+    height: 5em;
+  }
+
+  .ring-3 li img {
+    height: 44px;
+    width: 42px;
+    border-radius: 10px;
+  }
+
+  .orbit-center .p1 {
+    font-size: 14px;
+    padding-bottom: 12px;
+  }
+  .orbit-center p {
+    font-size: 12px;
+  }
+}
+
+@media screen and (max-width: 470px) {
+  .orbit-wrap {
+    --ring2-radius: 2.8em;
+    --ring3-radius: 1.8em;
+    height: 8em;
+    font-size: 2.4em;
+  }
+
+  .ring-2 {
+    width: 6em;
+    height: 6em;
+  }
+
+  .ring-3 {
+    width: 4em;
+    height: 4em;
+  }
+
+  .ring-3 li img {
+    height: 38px;
+    width: 36px;
+    border-radius: 8px;
+  }
+
+  .orbit-center .p1 {
+    font-size: 12px;
+    padding-bottom: 10px;
+  }
+  .orbit-center p {
+    font-size: 10px;
+  }
+  .orbit-center {
+    font-size: 22px;
+    padding: 6px;
+  }
+}
+
+
+ul[class^="ring"],
+.ring-0, .ring-1, .ring-2, .ring-3,
+.orbit ul[class^="ring"] {
+  border: 0 !important;                 /* remove border */
+  border-color: transparent !important; /* defend against color overrides */
+  box-shadow: none !important;          /* remove any ring-like shadow */
+  background-image: none !important;    /* remove any gradient/image */
+  background: transparent !important;
+  outline: none !important;
+}
+
+/* remove pseudo-elements if used to draw the ring */
+ul[class^="ring"]::before,
+ul[class^="ring"]::after,
+.ring-0::before, .ring-0::after,
+.ring-2::before, .ring-2::after,
+.ring-3::before, .ring-3::after {
+  display: none !important;
+  content: none !important;
+}
+
+/* ===== Very narrow phones (320px-370px): scale orbit down aggressively ===== */
+@media screen and (max-width: 370px) {
+  .orbit-wrap {
+    --ring2-radius: 2.2em;
+    --ring3-radius: 1.4em;
+    height: 6.5em;
+    font-size: 2em;
+  }
+
+  .ring-2 {
+    width: 5em;
+    height: 5em;
+  }
+
+  .ring-3 {
+    width: 3.2em;
+    height: 3.2em;
+  }
+
+  .ring-2 li img {
+    max-width: 36px;
+    max-height: 36px;
+  }
+
+  .ring-3 li img {
+    height: 30px;
+    width: 28px;
+    border-radius: 6px;
+  }
+
+  .orbit-center .p1 {
+    font-size: 10px;
+    padding-bottom: 6px;
+  }
+  .orbit-center p {
+    font-size: 9px;
+  }
+  .orbit-center {
+    font-size: 18px;
+    padding: 4px;
+  }
+
+  ul[class^="ring"] li {
+    width: 0.9em;
+    height: 0.9em;
+    margin: -0.6em;
+  }
+}
+
