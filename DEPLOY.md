@@ -48,7 +48,9 @@ There are no migrations, because Mongoose creates collections and indexes on sta
 
 ## Updating
 
-Upload the new files over the old ones, keeping the server's `server/.env` (it holds the admin password) and `./.env` (the MongoDB version picked for this CPU). Then run `bash deploy_script.sh` again. The database volume is kept.
+Once the server is set up for automatic deployment (see [`SERVER_SETUP.md`](SERVER_SETUP.md), done once by CSG), **pushing to `main` on GitHub deploys the site**: the server checks GitHub twice a day (06:00 and 18:00) and runs `deploy_script.sh` on new commits. The result shows as a ✅/❌ next to the commit on GitHub. `server/.env`, `./.env` and the database volume are kept.
+
+Without that setup: upload the new files over the old ones, keeping the server's `server/.env` (it holds the admin password) and `./.env` (the MongoDB version picked for this CPU). Then run `bash deploy_script.sh` again. The database volume is kept.
 
 ## Backups
 
