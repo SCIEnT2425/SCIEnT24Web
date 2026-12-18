@@ -9,6 +9,7 @@ import { ToastContainer } from 'react-toastify';
 import 'react-toastify/dist/ReactToastify.css';
 
 const Home = lazy(() => import("./pages/Home"));
+const NewLanding = lazy(() => import("./features/landing/pages/NewLanding"));
 const Timeline = lazy(() => import("./pages/Timeline"));
 const TimelineYear = lazy(() => import("./pages/TimelineYear"));
 const Gallery = lazy(() => import("./pages/Gallery"));
@@ -116,6 +117,9 @@ const App = () => {
         <ToastContainer theme="dark" />
         <Suspense fallback={<PageLoading />}>
         <Routes>
+        {/* New scrollytelling landing page (own navbar + footer) */}
+        <Route path="/new" element={<NewLanding />} />
+
         {/* Pages that share the persistent site Navbar */}
         <Route element={<SiteLayout />}>
 
