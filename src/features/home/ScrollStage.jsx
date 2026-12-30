@@ -5,6 +5,7 @@ import ShatterTitle from './ShatterTitle';
 import VisionMission from './VisionMission';
 import { storyAt } from './timeline';
 import bulbStill from './bulb/bulb-still.jpg';
+import bulbOff from './bulb/bulb-off.jpg';
 
 const SETTLED = 0.0002;
 
@@ -34,8 +35,10 @@ export default function ScrollStage() {
   const initiativeRightRef = useRef(null);
   const pillarsRef = useRef(null);
   const pillarRefs = useRef([]);
-  // loading: black stage; ready: live 3D; failed: still picture
+  // loading: picture of the unlit bulb; ready: live 3D; failed: picture of the lit bulb
   const [bulbState, setBulbState] = useState('loading');
+  // The unlit picture only matches the top of the page, not a reload further down
+  const [atTop, setAtTop] = useState(true);
 
   // Layout effect: its cleanup runs before the elements are detached, so no
   // late scroll event can reach refs that are already empty
@@ -128,6 +131,7 @@ export default function ScrollStage() {
     };
 
     current = goal();
+    setAtTop(current < 0.01);
     applyStory();
     window.addEventListener('scroll', onScroll, { passive: true });
     window.addEventListener('resize', onResize);
@@ -140,8 +144,9 @@ export default function ScrollStage() {
       bulb = null;
       setBulbState('failed');
     };
-    // Three.js is its own download, so the text never waits for it
-    import('./bulb/createBulb')
+    // Three.js is its own download, so the text never waits for it.
+    // Preload fetches it alongside the page instead of after it.
+    import(/* webpackPreload: true */ './bulb/createBulb')
       .then(async ({ createBulb }) => {
         if (cancelled) return;
         const created = createBulb(canvas, { reduceMotion, onLost: fail });
@@ -172,6 +177,10 @@ export default function ScrollStage() {
       <div ref={stageRef} className="lp-scrolly-sticky">
         {bulbState === 'failed' ? (
           <img className="lp-bulb-still" src={bulbStill} alt="" />
+        ) : null}
+        {/* Framed exactly like the 3D view, which then fades in on top of it */}
+        {bulbState !== 'failed' && atTop ? (
+          <img className="lp-bulb-still" src={bulbOff} alt="" />
         ) : null}
         <canvas
           ref={canvasRef}
