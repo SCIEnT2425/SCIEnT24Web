@@ -1,9 +1,9 @@
 import Contact from '../components/Contact';
 import Footer from '../components/footer';
-import LandingFaq from '../features/landing/LandingFaq';
-import PhotoCarousel from '../features/landing/PhotoCarousel';
-import ScrollStage from '../features/landing/ScrollStage';
-import '../features/landing/landing.css';
+import LandingFaq from '../features/home/LandingFaq';
+import PhotoCarousel from '../features/home/PhotoCarousel';
+import ScrollStage from '../features/home/ScrollStage';
+import '../features/home/landing.css';
 
 const Home = () => (
   <div className="lp">

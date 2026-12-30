@@ -201,13 +201,13 @@ void main() {
 `;
 
 const Digits = ({ value }) => (
-  <span className="flex-carousel__digits">
+  <span className="lp-flex-carousel__digits">
     {String(value)
       .padStart(2, '0')
       .split('')
       .map((digit, index) => (
-        <span key={index} className="flex-carousel__digit">
-          <span className="flex-carousel__reel" style={{ transform: `translateY(${-Number(digit) * 10}%)` }}>
+        <span key={index} className="lp-flex-carousel__digit">
+          <span className="lp-flex-carousel__reel" style={{ transform: `translateY(${-Number(digit) * 10}%)` }}>
             {'0123456789'.split('').map(n => (
               <span key={n}>{n}</span>
             ))}
@@ -808,7 +808,7 @@ const FlexCarousel = ({
       const nextLift = 1 + (focusScale - 1) * focusEase;
       if (Math.abs(nextLift - lift) > 0.0005) {
         lift = nextLift;
-        container.style.setProperty('--flex-carousel-lift', lift.toFixed(4));
+        container.style.setProperty('--lp-flex-carousel-lift', lift.toFixed(4));
       }
 
       const effects = introEffects();
@@ -1211,27 +1211,27 @@ const FlexCarousel = ({
   return (
     <div
       ref={containerRef}
-      className={`flex-carousel ${className}`.trim()}
-      style={{ ...style, '--flex-carousel-half': `${Math.min(Math.max(cardHeight, 0.05), 1) * 50}%` }}
+      className={`lp-flex-carousel ${className}`.trim()}
+      style={{ ...style, '--lp-flex-carousel-half': `${Math.min(Math.max(cardHeight, 0.05), 1) * 50}%` }}
       role="region"
       aria-roledescription="carousel"
       aria-label="Image carousel"
       tabIndex={0}
     >
       {captions && current && revealed && (
-        <div className="flex-carousel__caption" aria-hidden="true">
-          <span key={active} className="flex-carousel__title">
+        <div className="lp-flex-carousel__caption" aria-hidden="true">
+          <span key={active} className="lp-flex-carousel__title">
             {current.title || current.alt}
-            {current.subtitle && <span className="flex-carousel__subtitle">{current.subtitle}</span>}
+            {current.subtitle && <span className="lp-flex-carousel__subtitle">{current.subtitle}</span>}
           </span>
-          <span className="flex-carousel__count" data-hidden={focusOpen ? '' : undefined}>
+          <span className="lp-flex-carousel__count" data-hidden={focusOpen ? '' : undefined}>
             <Digits value={active + 1} />
-            <span className="flex-carousel__slash">/</span>
+            <span className="lp-flex-carousel__slash">/</span>
             <span>{String(list.length).padStart(2, '0')}</span>
           </span>
         </div>
       )}
-      <div className="flex-carousel__live" aria-live="polite" aria-atomic="true">
+      <div className="lp-flex-carousel__live" aria-live="polite" aria-atomic="true">
         {`${label}, ${active + 1} of ${list.length}`}
       </div>
     </div>
