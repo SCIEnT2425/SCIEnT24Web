@@ -3,6 +3,9 @@ import { ArrowDown, Award, Wrench } from "lucide-react";
 import Footer from "../components/footer";
 import "./Workshops.css";
 
+// Set to true (and update the workshop date below) to reopen registration.
+const REGISTRATION_OPEN = false;
+
 const GOOGLE_FORM_RESPONSE_URL =
   "https://docs.google.com/forms/d/e/1FAIpQLSfIMpxAAjTyZmbVHIM68d7YXZGAmFkuYM11yE6fjN0PNfoELg/formResponse";
 const FORM_FIELDS = {
@@ -109,22 +112,26 @@ const Workshops = () => {
           <Wrench aria-hidden="true" className="workshops-hero-icon" />
           <h1>WORKSHOPS</h1>
           <p>SCIEnT Workshop 2026</p>
-          <p className="workshops-date">Upcoming workshop: 16 December 2026</p>
+          <p className="workshops-date">{REGISTRATION_OPEN ? "Upcoming workshop: 16 December 2026" : "Held on 16 December 2026"}</p>
           <span>
             Hands-on sessions to explore drones, welding, CNC machines and 3D printing, with guidance
             and help from SCIEnT.
           </span>
-          <div className="workshops-perks">
-            <Award aria-hidden="true" size={18} />
-            Certificates and goodies will be provided
-          </div>
-          <a
-            className="workshops-register-button"
-            href="#workshop-registration"
-            onClick={scrollToRegistration}
-          >
-            Register now <ArrowDown aria-hidden="true" size={16} />
-          </a>
+          {REGISTRATION_OPEN && (
+            <>
+              <div className="workshops-perks">
+                <Award aria-hidden="true" size={18} />
+                Certificates and goodies will be provided
+              </div>
+              <a
+                className="workshops-register-button"
+                href="#workshop-registration"
+                onClick={scrollToRegistration}
+              >
+                Register now <ArrowDown aria-hidden="true" size={16} />
+              </a>
+            </>
+          )}
         </header>
 
         <section className="workshops-grid" aria-label="Workshops">
@@ -139,9 +146,13 @@ const Workshops = () => {
           ))}
         </section>
 
-        <section id="workshop-registration" className="workshops-form" aria-label="Workshop registration form">
-          <h2>Register for a workshop</h2>
-          {submitted ? (
+        <section id="workshop-registration" className={`workshops-form${REGISTRATION_OPEN ? "" : " workshops-form-closed"}`} aria-label="Workshop registration">
+          <h2>{REGISTRATION_OPEN ? "Register for a workshop" : "Registration closed"}</h2>
+          {!REGISTRATION_OPEN ? (
+            <p className="workshops-closed">
+              This workshop is over and registrations are closed. Thanks to everyone who took part!
+            </p>
+          ) : submitted ? (
             <div className="workshops-success" role="status">
               <strong>Registration submitted</strong>
               <p>Thanks for signing up! We're excited to see you at the workshop.</p>
@@ -199,12 +210,14 @@ const Workshops = () => {
               </button>
             </form>
           )}
-          <iframe
-            name="scient-workshop-form-target"
-            title="Workshop registration submission target"
-            className="workshops-submit-target"
-            onLoad={handleSubmissionFrameLoad}
-          />
+          {REGISTRATION_OPEN && (
+            <iframe
+              name="scient-workshop-form-target"
+              title="Workshop registration submission target"
+              className="workshops-submit-target"
+              onLoad={handleSubmissionFrameLoad}
+            />
+          )}
         </section>
 
         <div className="workshops-contacts">
