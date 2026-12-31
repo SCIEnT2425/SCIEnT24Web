@@ -68,6 +68,7 @@ const ProjectForm = lazy(() => import('./features/admin/pages/ProjectForm'));
 const SettingsDashboard = lazy(() => import('./features/admin/pages/SettingsDashboard'));
 const MessagesDashboard = lazy(() => import('./features/admin/pages/MessagesDashboard'));
 const ReportsDashboard = lazy(() => import('./features/admin/pages/ReportsDashboard'));
+const HomePhotosDashboard = lazy(() => import('./features/admin/pages/HomePhotosDashboard'));
 
 const prefersReducedMotion =
   typeof window !== 'undefined' && window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
@@ -201,6 +202,7 @@ const App = () => {
         <Route path="/admin/settings" element={<ProtectedRoute><SettingsDashboard /></ProtectedRoute>} />
         <Route path="/admin/messages" element={<ProtectedRoute><MessagesDashboard /></ProtectedRoute>} />
         <Route path="/admin/reports" element={<ProtectedRoute><ReportsDashboard /></ProtectedRoute>} />
+        <Route path="/admin/home" element={<ProtectedRoute><HomePhotosDashboard /></ProtectedRoute>} />
 
       </Routes>
         </Suspense>

@@ -1,0 +1,775 @@
+.lp {
+  --bg-black: #000000;
+  --bg-secondary: #0a0a0a;
+  --bg-warm: #0f0b02;
+  --text-primary: rgba(255, 255, 255, 0.92);
+  --text-body: rgba(255, 255, 255, 0.62);
+  --text-muted: rgba(255, 255, 255, 0.44);
+  --gold: #f9c315;
+  --gold-light: #ffe27a;
+  --border-subtle: rgba(255, 255, 255, 0.09);
+  --border-gold: rgba(249, 195, 21, 0.28);
+  --ease-apple: cubic-bezier(0.22, 1, 0.36, 1);
+  /* Height of the site navbar, which stays on screen above the bulb */
+  --nav-h: 66px;
+  background: var(--bg-black);
+  color: var(--text-primary);
+}
+
+.lp-scrolly-track {
+  position: relative;
+  height: 460vh;
+  background: var(--bg-black);
+}
+
+.lp-scrolly-sticky {
+  position: sticky;
+  top: var(--nav-h);
+  width: 100%;
+  height: calc(100vh - var(--nav-h));
+  height: calc(100svh - var(--nav-h));
+  overflow: hidden;
+  background: var(--bg-black);
+}
+
+.lp-sequence-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  z-index: 2;
+  opacity: 0;
+  transition: opacity 0.2s ease-out;
+}
+
+.lp-canvas-subtle-grid {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+  background-size: 72px 72px;
+  mask-image: radial-gradient(circle at 50% 50%, transparent 18%, rgba(0, 0, 0, 0.45) 68%, transparent 96%);
+  -webkit-mask-image: radial-gradient(circle at 50% 50%, transparent 18%, rgba(0, 0, 0, 0.45) 68%, transparent 96%);
+}
+
+.lp-hero-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 0 24px;
+  pointer-events: none;
+}
+
+.lp-hero-title-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  will-change: opacity, transform;
+  margin-top: 14vh;
+}
+
+.lp-shatter-title {
+  margin: 0;
+  font-size: clamp(64px, 11.5vw, 176px);
+  font-weight: 800;
+  line-height: 0.96;
+  letter-spacing: 0; /* the canvas copy cannot match tighter spacing in every browser */
+  background: linear-gradient(180deg, #ffffff 58%, #f9c315 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  cursor: pointer;
+  filter: drop-shadow(0 16px 40px rgba(0, 0, 0, 0.9));
+}
+
+.lp-shatter-title.is-ready {
+  background: none;
+  color: transparent;
+  user-select: none;
+}
+
+.lp-shatter-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 12;
+  pointer-events: none;
+  will-change: opacity;
+}
+
+.lp-hero-subtitle {
+  margin: 0;
+  font-size: clamp(15px, 1.55vw, 22px);
+  font-weight: 400;
+  letter-spacing: -0.01em;
+  line-height: 1.3;
+  color: rgba(255, 255, 255, 0.78);
+  text-shadow: 0 6px 24px rgba(0, 0, 0, 0.95);
+}
+
+.lp-beat-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 14;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px clamp(16px, 3vw, 48px) 28px;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  will-change: opacity;
+}
+
+.lp-vm-grid {
+  width: min(1320px, 100%);
+  display: grid;
+  grid-template-columns: minmax(280px, 420px) minmax(280px, 420px);
+  justify-content: space-between;
+  align-items: center;
+  gap: 24px;
+}
+
+.lp-vm-card-slot {
+  perspective: 1100px;
+  will-change: transform;
+}
+
+.lp-vm-card {
+  position: relative;
+  overflow: hidden;
+  border-radius: 24px;
+  padding: clamp(24px, 2.6vw, 34px);
+  background:
+    radial-gradient(
+      280px circle at var(--glow-x, 50%) var(--glow-y, 20%),
+      rgba(249, 195, 21, 0.14),
+      transparent 70%
+    ),
+    linear-gradient(155deg, rgba(19, 14, 4, 0.78), rgba(7, 7, 7, 0.84));
+  backdrop-filter: blur(22px) saturate(140%);
+  -webkit-backdrop-filter: blur(22px) saturate(140%);
+  border: 1px solid rgba(249, 195, 21, 0.3);
+  box-shadow:
+    0 24px 70px rgba(0, 0, 0, 0.72),
+    inset 0 1px 0 rgba(255, 226, 122, 0.24);
+  transform: rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg));
+  transition: transform 0.28s var(--ease-apple), border-color 0.3s ease;
+}
+
+.lp-vm-card:hover {
+  border-color: rgba(255, 226, 122, 0.55);
+}
+
+.lp-vm-particles {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.lp-vm-particle {
+  position: absolute;
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--gold-light), var(--gold));
+  box-shadow: 0 0 10px rgba(249, 195, 21, 0.7);
+  opacity: 0.45;
+  animation: lp-vm-float 7s ease-in-out infinite alternate;
+}
+
+@keyframes lp-vm-float {
+  0% {
+    transform: translate3d(0, 0, 0) scale(0.9);
+    opacity: 0.25;
+  }
+  100% {
+    transform: translate3d(8px, -16px, 0) scale(1.25);
+    opacity: 0.72;
+  }
+}
+
+.lp-vm-card-content {
+  position: relative;
+  z-index: 2;
+}
+
+.lp-vm-title {
+  margin: 0 0 18px;
+  font-size: clamp(24px, 2.3vw, 32px);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.96) 55%, var(--gold) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.lp-vm-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+}
+
+.lp-vm-list li {
+  position: relative;
+  padding-left: 16px;
+  font-size: clamp(13.5px, 1.05vw, 15.5px);
+  line-height: 1.55;
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.lp-vm-list li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0.62em;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--gold);
+  box-shadow: 0 0 8px rgba(249, 195, 21, 0.65);
+}
+
+.lp-initiative-grid {
+  width: min(1260px, 100%);
+  height: 100%;
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  align-items: stretch;
+  gap: clamp(28px, 5vw, 84px);
+  padding: clamp(8px, 2vh, 22px) 0;
+}
+
+.lp-initiative-left {
+  align-self: start;
+  display: flex;
+  align-items: stretch;
+  gap: clamp(14px, 1.8vw, 24px);
+  padding: 20px 24px;
+  border-radius: 24px;
+  background: radial-gradient(circle at 20% 50%, rgba(0, 0, 0, 0.85), rgba(0, 0, 0, 0.5) 75%, transparent);
+  will-change: transform;
+}
+.lp-initiative-left {
+  --h: clamp(34px, 4.3vw, 62px); 
+}
+
+.lp-initiative-vertical {
+  align-self: flex-start;           /* top-aligned, so it can't stretch past the headline */
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  font-size: calc(var(--h) * 0.55);  /* ≈ 3 headline lines tall, so it ends at TRICHY */
+  font-weight: 300;
+  letter-spacing: 0.06em;
+  line-height: 1;
+  color: var(--gold);
+  text-align: center;
+  padding-left: 14px;
+  border-left: 1px solid rgba(249, 195, 21, 0.38);
+}
+
+.lp-initiative-headline {
+  margin: 0;
+  max-width: 9.5em;                 /* keeps it in 3 lines and off the bulb */
+  font-size: var(--h);
+  font-weight: 800;
+  letter-spacing: -0.035em;
+  line-height: 1.04;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.96) 62%, var(--gold) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 8px 28px rgba(0, 0, 0, 0.9));
+}
+
+.lp-initiative-right {
+  align-self: end;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: clamp(20px, 2.2vw, 28px);
+  border-radius: 22px;
+  background: rgba(10, 10, 10, 0.78);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.75);
+  will-change: transform;
+}
+
+.lp-initiative-right p {
+  margin: 0;
+  font-size: clamp(15px, 1.15vw, 17px);
+  line-height: 1.65;
+  color: var(--text-body);
+}
+
+.lp-beat-pillars {
+  opacity: 1;
+}
+
+.lp-bento-frame {
+  width: min(1260px, 100%);
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 6px 0 8px;
+}
+
+.lp-bento-row {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(12px, 1.5vw, 20px);
+}
+
+.lp-bento-diagram-spacer {
+  flex: 1;
+  min-height: clamp(140px, 27vh, 270px);
+}
+
+.lp-bento-card {
+  position: relative;
+  border-radius: 20px;
+  padding: clamp(16px, 1.8vw, 24px);
+  background: rgba(10, 10, 10, 0.74);
+  backdrop-filter: blur(18px) saturate(140%);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  overflow: hidden;
+  opacity: 0;
+  will-change: transform, opacity;
+  transition: border-color 0.3s ease, background-color 0.3s ease;
+}
+
+.lp-bento-card:hover {
+  background: rgba(14, 12, 6, 0.84);
+}
+
+.lp-bento-comet-border {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1.5px;
+  background:
+    radial-gradient(
+      180px circle at var(--mx, 50%) var(--my, 50%),
+      var(--gold-light) 0%,
+      var(--gold) 38%,
+      transparent 75%
+    ),
+    conic-gradient(
+      from var(--comet-angle, 0deg) at var(--mx, 50%) var(--my, 50%),
+      transparent 0deg,
+      rgba(249, 195, 21, 0.75) 28deg,
+      transparent 95deg
+    );
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.28s ease;
+}
+
+.lp-bento-comet-spotlight {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    240px circle at var(--mx, 50%) var(--my, 50%),
+    rgba(249, 195, 21, 0.1),
+    transparent 70%
+  );
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.28s ease;
+}
+
+.lp-bento-card:hover .lp-bento-comet-border,
+.lp-bento-card:hover .lp-bento-comet-spotlight {
+  opacity: 1;
+}
+
+.lp-bento-card-inner {
+  position: relative;
+  z-index: 2;
+}
+
+.lp-bento-label {
+  display: inline-block;
+  font-size: clamp(18px, 1.5vw, 22px);
+  font-weight: 700;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--gold);
+  margin-bottom: 10px;
+}
+
+.lp-bento-title {
+  margin: 0 0 6px;
+  font-size: clamp(15px, 1.45vw, 19px);
+  font-weight: 400;
+  letter-spacing: -0.025em;
+  color: var(--text-primary);
+}
+
+.lp-bento-desc {
+  margin: 0;
+  font-size: clamp(13px, 0.98vw, 14.5px);
+  line-height: 1.5;
+  color: var(--text-body);
+}
+
+.lp-normal-section {
+  position: relative;
+  background: var(--bg-black);
+  padding: clamp(72px, 10vw, 128px) clamp(16px, 4vw, 48px);
+}
+
+.lp-faq-section {
+  background: linear-gradient(180deg, #000000 0%, #0a0a0a 35%, #0a0a0a 100%);
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.lp-section-ambient-glow {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(900px, 90vw);
+  height: 420px;
+  background: radial-gradient(ellipse at 50% 20%, rgba(249, 195, 21, 0.08), rgba(15, 11, 2, 0.35) 45%, transparent 75%);
+  pointer-events: none;
+}
+
+.lp-section-shell {
+  position: relative;
+  z-index: 2;
+  width: min(1140px, 100%);
+  margin: 0 auto;
+}
+
+.lp-section-header {
+  margin-bottom: clamp(32px, 4vw, 52px);
+}
+
+.lp-faq-heading {
+  margin: 0;
+  font-size: clamp(32px, 4.2vw, 54px);
+  font-weight: 800;
+  letter-spacing: -0.035em;
+  line-height: 1.08;
+  background: linear-gradient(135deg, var(--gold-light) 0%, var(--gold) 65%, #e5a808 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.lp-faq-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.lp-faq-card {
+  position: relative;
+  border-radius: 16px;
+  background: rgba(15, 13, 8, 0.86);
+  border: 1px solid rgba(249, 195, 21, 0.16);
+  border-left: 3px solid var(--gold);
+  box-shadow: 0 12px 36px rgba(0, 0, 0, 0.45), 0 0 32px rgba(249, 195, 21, 0.05);
+  transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.lp-faq-card.is-open {
+  border-color: rgba(249, 195, 21, 0.34);
+  border-left-color: var(--gold-light);
+  box-shadow: 0 16px 44px rgba(0, 0, 0, 0.55), 0 0 40px rgba(249, 195, 21, 0.09);
+}
+
+.lp-faq-trigger {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 22px 26px;
+  background: transparent;
+  border: 0;
+  color: var(--text-primary);
+  text-align: left;
+  cursor: pointer;
+}
+
+.lp-faq-question {
+  font-size: clamp(16px, 1.35vw, 19px);
+  font-weight: 600;
+  letter-spacing: -0.015em;
+}
+
+.lp-faq-toggle {
+  flex-shrink: 0;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+  font-weight: 400;
+  line-height: 1;
+  color: var(--gold);
+  border: 1px solid rgba(249, 195, 21, 0.3);
+  transition: transform 0.32s var(--ease-apple), background-color 0.25s ease;
+}
+
+.lp-faq-card.is-open .lp-faq-toggle {
+  transform: rotate(45deg);
+  background: rgba(249, 195, 21, 0.14);
+}
+
+.lp-faq-panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.35s var(--ease-apple);
+}
+
+.lp-faq-card.is-open .lp-faq-panel {
+  grid-template-rows: 1fr;
+}
+
+.lp-faq-panel-inner {
+  overflow: hidden;
+}
+
+.lp-faq-panel-inner p {
+  margin: 0;
+  padding: 0 26px 24px;
+  font-size: 16px;
+  line-height: 1.65;
+  color: var(--text-body);
+  max-width: 78ch;
+}
+
+
+.lp-sequence-canvas.is-ready {
+  opacity: 1;
+}
+
+.lp-bulb-still {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.lp-carousel-section {
+  height: 560px;
+  margin: clamp(40px, 8vh, 96px) 0;
+}
+
+/* Shown instead of the carousel when the browser has no 3D support */
+.lp-photo-strip {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  height: 100%;
+  overflow-x: auto;
+}
+
+.lp-photo-strip img {
+  height: 280px;
+  max-width: none;
+}
+
+@media (min-width: 1024px) {
+  .lp {
+    --nav-h: 81px;
+  }
+}
+
+@media (max-width: 920px) {
+  .lp-vm-grid {
+    grid-template-columns: 1fr;
+    max-width: 560px;
+    gap: 14px;
+  }
+
+  .lp-vm-card {
+    padding: 18px 20px;
+  }
+
+  .lp-vm-list {
+    gap: 8px;
+  }
+
+  .lp-initiative-grid {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+
+  .lp-bento-row {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .lp-bento-row > :last-child {
+    grid-column: 1 / -1;
+  }
+
+  .lp-bento-diagram-spacer {
+    min-height: 72px;
+  }
+
+  .lp-bento-card {
+    padding: 13px 14px;
+  }
+}
+
+/* Phones: the bulb sits behind the text, so the cards are more solid */
+@media (max-width: 600px) {
+  .lp-vm-card {
+    background: rgba(13, 10, 4, 0.9);
+  }
+
+  .lp-bento-card,
+  .lp-initiative-right {
+    background: rgba(10, 10, 10, 0.88);
+  }
+}
+
+/* Small phones, such as 360 x 640 */
+@media (max-width: 920px) and (max-height: 760px) {
+  .lp-beat-layer {
+    padding: 10px 14px;
+  }
+
+  .lp-vm-grid {
+    gap: 8px;
+  }
+
+  .lp-vm-card {
+    padding: 12px 16px;
+  }
+
+  .lp-vm-title {
+    margin-bottom: 8px;
+    font-size: 20px;
+  }
+
+  .lp-vm-list {
+    gap: 5px;
+  }
+
+  .lp-vm-list li {
+    font-size: 12.5px;
+    line-height: 1.4;
+  }
+
+  .lp-initiative-grid {
+    gap: 8px;
+    padding: 0;
+  }
+
+  .lp-initiative-left {
+    --h: 27px;
+    padding: 10px 14px;
+  }
+
+  .lp-initiative-right {
+    gap: 8px;
+    padding: 14px;
+  }
+
+  .lp-initiative-right p {
+    font-size: 13px;
+    line-height: 1.45;
+  }
+
+  .lp-bento-frame {
+    padding: 0;
+  }
+
+  .lp-bento-row {
+    gap: 8px;
+  }
+
+  .lp-bento-diagram-spacer {
+    min-height: 24px;
+  }
+
+  .lp-bento-card {
+    padding: 9px 12px;
+  }
+
+  .lp-bento-label {
+    margin-bottom: 2px;
+    font-size: 15px;
+  }
+
+  .lp-bento-title {
+    margin-bottom: 2px;
+    font-size: 14px;
+  }
+
+  .lp-bento-desc {
+    font-size: 12px;
+    line-height: 1.35;
+  }
+}
+
+/* Phones held sideways: very little height, so use the width */
+@media (max-height: 500px) and (orientation: landscape) {
+  .lp-hero-title-wrap {
+    margin-top: 0;
+  }
+
+  .lp-vm-grid,
+  .lp-initiative-grid {
+    grid-template-columns: 1fr 1fr;
+    max-width: none;
+  }
+
+  .lp-initiative-grid {
+    grid-template-columns: 2fr 3fr;
+  }
+
+  .lp-vm-card {
+    padding: 10px 14px;
+  }
+
+  .lp-vm-list li,
+  .lp-initiative-right p {
+    font-size: 11.5px;
+    line-height: 1.35;
+  }
+
+  .lp-bento-row {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .lp-bento-row > :last-child {
+    grid-column: auto;
+  }
+
+  .lp-bento-desc {
+    display: none;
+  }
+}
