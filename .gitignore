@@ -38,3 +38,4 @@ deploy/
 .firebase/
 server/cloudrun.env.yaml
 server/resized-photo-urls.json
+.autodeploy/

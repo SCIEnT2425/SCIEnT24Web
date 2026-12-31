@@ -253,6 +253,18 @@
   scroll-margin-top: 112px;
 }
 
+.workshops-form-closed {
+  min-height: 0;
+}
+
+.workshops-closed {
+  margin: 0;
+  padding-bottom: 12px;
+  color: rgba(255, 255, 255, 0.72);
+  line-height: 1.6;
+  text-align: center;
+}
+
 .workshops-form h2 {
   margin: 0 0 8px;
   color: #fff;
