@@ -686,7 +686,8 @@ const FlexCarousel = ({
       let animating = false;
 
       if (resnap) {
-        goal = snapPoint(m, goal);
+        // New photos (no layout yet) always open on the first one
+        goal = layout ? snapPoint(m, goal) : m.centers[0];
         pos = goal;
         vel = 0;
         resnap = false;

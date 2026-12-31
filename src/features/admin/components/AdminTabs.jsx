@@ -4,6 +4,7 @@ import axios from 'axios';
 import { useAuth } from '../context/AuthContext';
 
 const TABS = [
+  { to: '/admin/home', label: 'Home Page' },
   { to: '/admin/team', label: 'Team Members' },
   { to: '/admin/projects', label: 'Projects & Clubs' },
   { to: '/admin/settings', label: 'Timeline Settings' },

@@ -14,6 +14,7 @@ const adminRoutes = require('./routes/adminRoutes');
 const projectRoutes = require('./routes/projectRoutes');
 const contactRoutes = require('./routes/contactRoutes');
 const reportRoutes = require('./routes/reportRoutes');
+const homePhotoRoutes = require('./routes/homePhotoRoutes');
 
 // Load environment variables
 dotenv.config({ path: __dirname + "/.env" });
@@ -39,6 +40,7 @@ app.use('/api/admin', adminRoutes);
 app.use('/api/projects', projectRoutes);
 app.use('/api/contact', contactRoutes);
 app.use('/api/reports', reportRoutes);
+app.use('/api/home-photos', homePhotoRoutes);
 
 
 // Error handler middleware
