@@ -1,25 +1,18 @@
-import React from 'react'
-import HomeTop from '../components/Home'
-import FAQComponent from '../components/faqs'
-import Footer from '../components/footer'
-import ClubOrbit from '../components/ClubOrbit'
-import Carousel from '../components/CarouselPage'
-import Contact from '../components/Contact'
-import MagicBento from '../components/MagicBento'
-const Home = () => {
-  return (
-    <div className='bg-black'>
-    <Carousel/>
-      <HomeTop />
-      <section className='py-12'>
-        <MagicBento enableTilt={true} />
-      </section>
-      <ClubOrbit />
-      <FAQComponent /> 
-      <Contact />
-      <Footer />
-    </div>
-  )
-}
+import Contact from '../components/Contact';
+import Footer from '../components/footer';
+import LandingFaq from '../features/home/LandingFaq';
+import PhotoCarousel from '../features/home/PhotoCarousel';
+import ScrollStage from '../features/home/ScrollStage';
+import '../features/home/landing.css';
 
-export default Home
+const Home = () => (
+  <div className="lp">
+    <ScrollStage />
+    <PhotoCarousel />
+    <LandingFaq />
+    <Contact />
+    <Footer />
+  </div>
+);
+
+export default Home;

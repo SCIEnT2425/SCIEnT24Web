@@ -153,7 +153,7 @@ const Navbar = () => {
     };
 
     return (
-        <nav className="flex items-center justify-between lg:justify-center bg-black w-full py-2 px-4 lg:px-6 relative z-[1000]">
+        <nav className={`flex items-center justify-between lg:justify-center bg-black w-full py-2 px-4 lg:px-6 ${location.pathname === '/' ? 'sticky top-0' : 'relative'} z-[1000]`}>
             {/* Logo */}
             <Link to="/" className="mr-4 lg:mr-10 shrink-0 z-[201]" onClick={closeAll}>
                 <img className="h-[50px] lg:h-[65px]" src={logo} alt="SCIEnT Logo" />
