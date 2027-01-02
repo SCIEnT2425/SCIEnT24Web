@@ -1,7 +1,7 @@
 'use strict';
 const express=require('express');
 const {randomBytes,createHmac}=require('node:crypto');
-const {answer}=require('./engine');
+const {answerV2}=require('./engine');
 const router=express.Router();
 const TTL=20*60*1000, MAX_SESSIONS=3000, MAX_IPS=4000, LIMIT=30, WINDOW=60*1000;
 const sessions=new Map(), clients=new Map(), salt=randomBytes(32);
@@ -19,19 +19,28 @@ router.post('/chat',(req,res,next)=>{
  if(++client.count>LIMIT){res.set('Retry-After',String(Math.ceil((client.until-now)/1000)));return fail(res,429,'Too many questions. Try again in a minute.');}
  if(!req.is('application/json'))return fail(res,415,'JSON requests only.');
  req.assistantClient=client;req.assistantKey=key;next();
-},express.json({limit:'2kb',strict:true}),(req,res)=>{
+},express.json({limit:'2kb',strict:true}),async (req,res,next)=>{
+ try{
  const {question,session}=req.body||{};
  if(typeof question!=='string'||!question.trim()||question.length>300||Object.keys(req.body||{}).some(k=>!['question','session'].includes(k))|| (session!==undefined&&(typeof session!=='string'||!/^[a-f0-9]{48}$/.test(session))))return fail(res,400,'Enter a question of 1–300 characters.');
  const now=Date.now();let id=session, state=id&&sessions.get(id);
  if(state&&(state.expires<=now||state.client!==req.assistantKey))state=null;
  if(session&&!state)return fail(res,409,'Your chat expired. Start a new session.',{status:'expired'});
- if(!state){if(sessions.size>=MAX_SESSIONS){sweep(now);if(sessions.size>=MAX_SESSIONS)return fail(res,503,'Assistant busy. Try again later.');}id=randomBytes(24).toString('hex');state={client:req.assistantKey,expires:now+TTL,closed:false,misses:0};sessions.set(id,state);}
+ if(!state){if(sessions.size>=MAX_SESSIONS){sweep(now);if(sessions.size>=MAX_SESSIONS)return fail(res,503,'Assistant busy. Try again later.');}id=randomBytes(24).toString('hex');state={client:req.assistantKey,expires:now+TTL,closed:false,busy:false,context:''};sessions.set(id,state);}
  if(state.closed)return fail(res,403,'This chat session has been closed.',{status:'terminated'});
- const result=answer(question);state.expires=now+TTL;
- if(result.status==='terminated'){state.closed=true;req.assistantClient.blockedUntil=now+60*1000;}
- if(result.status==='insufficient'){state.misses++;if(state.misses>=5){state.closed=true;req.assistantClient.blockedUntil=now+60*1000;return res.json({session:id,status:'terminated',confidence:null,answer:'Repeated questions could not be verified within the website scope. This session has been closed. Please try a new session later.',sources:[]});}}
- else if(result.status!=='terminated')state.misses=0;
+ if(state.busy)return fail(res,409,'Please finish the current question first.');
+ state.busy=true;let result;
+ try{result=await answerV2(question,state.context);}finally{state.busy=false;}
+ state.expires=Date.now()+TTL;
+ if(result.status==='terminated'){state.closed=true;req.assistantClient.blockedUntil=Date.now()+60*1000;}
+ // Retain a safe topic label only, not the original conversation or personal data.
+ if(result.status==='answer'||result.status==='navigation'){
+  const path=result.sources?.[0]?.path;
+  const topics={'/team':'team','/inventive':'inventive','/contrive':'contrive','/openhouse':'open house','/workshops':'workshops','/inventory':'inventory','/clubs':'clubs','/project':'projects'};
+  state.context=topics[path]||'';
+ }
  return res.json({session:id,...result});
+ }catch(err){return next(err);}
 });
 router.use((err,req,res,next)=>{if(res.headersSent)return next(err);return fail(res,err.type==='entity.too.large'?413:400,'Invalid or oversized request.');});
 module.exports=router;

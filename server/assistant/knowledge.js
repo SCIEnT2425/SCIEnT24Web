@@ -2,6 +2,19 @@
 // Curated public copy only. No runtime crawling, database queries or source ingestion.
 // Review every record against its source page before enabling the feature.
 const records = [
+ ['domains','/team','Student domains','SCIEnT has four student domains: DevOps, Creatives, Corporate Communications and Project Management. Core is a separate leadership group.','scient domains|scient subdomains|how many subdomains are there in scient|what are the domains of scient|list scient domains|scient subteams'],
+ ['core-roles','/team','Core structure','The published team structure defines Technical Executive, Facility Executive, Project Operations Executive, External Affairs Executive and Internal Affairs Executive as core roles. See the Team page for current holders.','scient core roles|core structure|what are the core roles'],
+ ['collaborate','/','Collaboration','SCIEnT provides an interdisciplinary workspace where students can collaborate across branches and develop working prototypes.','can different branches work together|interdisciplinary projects|collaboration at scient'],
+ ['access','/','Resources and access','The homepage describes a workspace with tools, equipment and guidance from faculty, alumni and industry.','what resources does scient provide|resources at scient'],
+ ['contrive-mentors','/contrive','Contrive mentors (2025 FAQ)','The 2025 Contrive FAQ describes mentorship from third-year members of Designers’ Consortium, NIT Trichy’s Technical Product Design and Innovation club.','contrive mentors|who mentors contrive'],
+ ['contrive-benefits','/contrive','Contrive benefits (2025 FAQ)','The 2025 FAQ describes product development experience, mentorship and technical and creative skill development. Current edition benefits are not verified.','contrive benefits|why participate in contrive'],
+ ['openhouse-audience','/openhouse','Open House audience','The Open House page describes an opportunity for students to present projects to peers, faculty, industry leaders, venture capitalists, alumni and school students.','who attends open house|open house audience|who can see the projects at open house'],
+ ['workshop-drone','/workshops','Drone workshop','The workshops page describes learning how drones work and getting hands-on flying experience.','drone workshop|what do we learn in drone workshop'],
+ ['workshop-welding','/workshops','Welding workshop','The workshops page describes learning the basics of joining metal parts safely.','welding workshop|what is taught in welding workshop'],
+ ['workshop-laser','/workshops','CNC laser cutting workshop','The workshops page describes turning a 2D design into a laser-cut part in sheet material.','cnc laser cutting workshop|laser cutting workshop'],
+ ['workshop-lathe','/workshops','CNC lathe workshop','The workshops page describes turning raw stock into precise round parts on a computer-controlled lathe.','cnc lathe workshop|lathe workshop'],
+ ['workshop-print','/workshops','3D printing workshop','The workshops page describes preparing a model, slicing it and printing it on 3D printers.','3d printing workshop|3d printer workshop'],
+
  ['about','/','SCIEnT','SCIEnT stands for Student Centre for Innovation in Engineering and Technology at NIT Trichy. It supports students in transforming technical ideas into prototypes and real-world solutions.','what is scient|about scient|scient full form|meaning of scient|what does scient stand for|tell me about scient'],
  ['location','/#faq','Location','SCIEnT is located inside the NIT Trichy campus in Tamil Nadu.','where is scient|scient location|where is the innovation centre|where is it located'],
  ['hours','/#faq','Workspace hours','The website describes SCIEnT as an around-the-clock innovation workspace, open 24/7 on all days. Confirm any exceptional closures with the team.','scient opening hours|when is scient open|is scient open 24 7|scient timings|workspace hours'],

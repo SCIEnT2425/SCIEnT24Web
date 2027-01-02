@@ -24,4 +24,63 @@ function answer(question){
  return output(candidates[0].r,false);
 }
 function output(r,exact){return {status:r.kind==='navigation'?'navigation':'answer',confidence:r.kind==='navigation'?'navigation':exact?'high':'moderate',answer:r.answer,sources:[{title:r.title,path:r.path}]};}
-module.exports={answer,norm};
+// V2: lexical ranking indexes approved facts, not just hand-written aliases.
+const {structured,teamIntent,getPublic}=require('./publicData');
+const {select,privateQuery}=require('./groq');
+const stem=t=>t.length>4?t.replace(/(?:ies)$/,'y').replace(/(?:s)$/,''):t;
+const terms=s=>[...new Set(words(s).filter(t=>!['scient','current','latest','many','much','number','total','list','count','details','information','there','all'].includes(t)).map(stem))];
+const docs=records.map(r=>({r,tokens:terms([r.title,r.answer,...r.aliases].join(' '))}));
+function rank(q,context){
+ const tokens=terms(q), extra=context?terms(context):[];
+ if(!tokens.length)return [];
+ return docs.map(({r,tokens:dt})=>{
+   const hits=tokens.filter(t=>dt.includes(t));
+   const score=hits.reduce((s,t)=>s+Math.log(1+docs.length/(1+docs.filter(d=>d.tokens.includes(t)).length)),0);
+   return {r,score:score+(hits.length?extra.filter(t=>dt.includes(t)).length*.25:0),coverage:hits.length/tokens.length};
+ }).filter(x=>x.coverage>=.34&&x.score>0).sort((a,b)=>b.score-a.score).slice(0,8);
+}
+const page=(title,path)=>({title,path});
+function suggestions(q){
+ if(teamIntent(q))return [page('Team','/team')];
+ if(/\binventive\b/.test(q))return [page('INVENTIVE','/inventive')];
+ if(/\bcontrive\b/.test(q))return [page('Contrive','/contrive')];
+ if(/\bopen ?house\b/.test(q))return [page('Open House','/openhouse')];
+ if(/\bworkshops?\b/.test(q))return [page('Workshops','/workshops')];
+ if(/\b(?:inventory|equipment|tools?)\b/.test(q))return [page('Inventory','/inventory')];
+ if(/\b(?:projects?|clubs?)\b/.test(q))return [page('Projects','/project'),page('Clubs','/clubs')];
+ return [page('Contact SCIEnT','/contact')];
+}
+async function answerV2(question,context=''){
+ const q=norm(question), old=answer(question);
+ if(old.status==='terminated'||old.status==='info')return old;
+ if(privateQuery(question))return {status:'insufficient',confidence:'insufficient',answer:'Please do not include personal details or credentials. Ask a general question about SCIEnT.',sources:[]};
+ // Never send a question containing personal identifiers to the model.
+ const follow=/^(?:how many|what about|and|who are they|list them|tell me more|what else|which ones)(?:\b|$)/.test(q)&&terms(q).length<=3;
+ const effective=follow&&context&&!teamIntent(q)?q+' '+context:q;
+ // For current team queries use only the latest actual public directory, not a mock roster.
+ const s=await structured(effective,context);
+ if(s)return s;
+ if(old.status==='answer'||old.status==='navigation')return old;
+ const links=suggestions(effective);
+ if(/\b(?:current|latest|today|tomorrow|now|next|upcoming|live|deadline|2027|2028|2029)\b/.test(effective))return {...old,sources:links};
+ // Live public descriptions may be retrieved locally, never sent to Groq.
+ if(/\b(?:inventory|equipment|tools?|machines?|printers?|clubs?)\b/.test(effective)){
+   const kind=/\bclubs?\b/.test(effective)?'clubs':'inventory';
+   const snap=await getPublic(kind);
+   const qt=terms(effective).filter(t=>!['inventory','equipment','tool','machine','club','available','description','have'].includes(t));
+   const matches=snap&&qt.length?snap.rows.filter(x=>qt.every(t=>terms(x.name+' '+x.description).includes(t))).slice(0,5):[];
+   if(matches.length&&/\b(?:what|which|list|show|tell|describe|have)\b/.test(effective))return {status:'answer',confidence:'moderate',answer:'Matching public '+kind+' entries:\n'+matches.map(x=>x.name+(x.description?' — '+x.description:'')).join('\n'),sources:links};
+ }
+ const ranked=rank(effective,context);
+ // Model sees static approved content only, not public-directory names or raw API data.
+ const ids=await select(effective,ranked.map(x=>x.r));
+ if(ids.length){
+   const selected=ids.map(id=>ranked.find(x=>x.r.id===id)).filter(Boolean);
+   if(selected.length&&selected.every(x=>x.coverage>=.34)){
+     return {status:'answer',confidence:'moderate',answer:selected.map(x=>x.r.answer).join('\n\n'),sources:[...new Map(selected.map(x=>[x.r.path,page(x.r.title,x.r.path)])).values()]};
+   }
+ }
+ // An unknown answer must not turn into a confident answer merely through word overlap.
+ return {...old,answer:'I could not verify the exact answer from the SCIEnT website. Here are relevant official pages you can check, or try rephrasing your question.',sources:links};
+}
+module.exports={answer,norm,answerV2,rank};
