@@ -24,6 +24,9 @@ const app = express();
 // Serve static files from the 'public' directory
 app.use('/public', express.static(path.join(__dirname, 'public')));
 
+// The assistant owns its body limit and does not use existing DB routes.
+app.use('/api/assistant', require('./assistant/router'));
+
 // Middleware
 app.use(cors());
 app.use(express.json());

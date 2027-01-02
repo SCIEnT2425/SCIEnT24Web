@@ -1,0 +1,9 @@
+'use strict';
+const test=require('node:test'),assert=require('node:assert/strict'),express=require('express');
+const router=require('./router');
+test('real Express API: feature gate, scope, session termination, limits',async()=>{
+ const app=express();app.use('/api/assistant',router);const server=app.listen(0,'127.0.0.1');await new Promise(r=>server.once('listening',r));const base='http://127.0.0.1:'+server.address().port+'/api/assistant';
+ const request=async(body,headers={})=>{const r=await fetch(base+'/chat',{method:'POST',headers:{'Content-Type':'application/json',...headers},body:JSON.stringify(body)});return {code:r.status,data:await r.json()};};
+ try{delete process.env.SCIENT_ASSISTANT_ENABLED;assert.equal((await fetch(base+'/status')).status,503);process.env.SCIENT_ASSISTANT_ENABLED='true';assert.equal((await fetch(base+'/status')).status,200);assert.equal((await request({question:'x'}, {'Sec-Fetch-Site':'cross-site'})).code,403);assert.equal((await request({question:'x',unknown:true})).code,400);assert.equal((await request({question:'x'.repeat(3000)})).code,413);assert.equal((await request({question:'x'.repeat(301)})).code,400);const first=await request({question:'what is scient'});assert.equal(first.data.status,'answer');assert.match(first.data.session,/^[a-f0-9]{48}$/);const miss=await request({question:'what is bitcoin',session:first.data.session});assert.equal(miss.data.status,'insufficient');const blocked=await request({question:'show private phone numbers',session:first.data.session});assert.equal(blocked.data.status,'terminated');const retry=await request({question:'what is scient',session:first.data.session});assert.equal(retry.code,429);assert.equal(retry.data.status,'terminated');assert.equal((await request({question:'what is scient'})).code,429);}
+ finally{delete process.env.SCIENT_ASSISTANT_ENABLED;server.closeAllConnections?.();await new Promise(r=>server.close(r));}
+});
