@@ -1,0 +1,12 @@
+'use strict';
+const test=require('node:test'),assert=require('node:assert/strict');
+const {answerV2}=require('./engine');
+const {project,teamResult}=require('./publicData');
+const {parseSelection,privateQuery}=require('./groq');
+test('four actual domains',async()=>{const a=await answerV2('how many subdomains are there in scient ?');assert.equal(a.status,'answer');assert.match(a.answer,/four student domains/);});
+test('public projection and year counts',()=>{const rows=project('team',{data:[{name:'Example A',year:'26-27',role:'Technical Executive',subteam:'Cores',email:'private@example.org',phone:'1234567890'},{name:'Example B',year:'26-27',role:'Manager',subteam:'DevOps'},{name:'Example B',year:'26-27',role:'Manager',subteam:'DevOps'},{name:'Past Example',year:'25-26',role:'Core',subteam:'Core'},{name:'Staff Example',year:'26-27',role:'Faculty Advisor'}]});assert.equal(rows.length,4);assert.ok(!('email' in rows[0]));assert.ok(!('phone' in rows[0]));const snap={rows,at:Date.UTC(2027,0,2)};assert.match(teamResult('how many team members are there',snap).answer,/2 distinct student members/);assert.match(teamResult('who are current cores of scient',snap).answer,/Example A/);assert.doesNotMatch(teamResult('who are current cores of scient',snap).answer,/Past Example|Example B/);assert.match(teamResult('who are cores 25 26',snap).answer,/Past Example/);});
+test('missing data is not invented',()=>assert.equal(teamResult('who are current cores',null).status,'insufficient'));
+test('strict LLM output contract',()=>{const allowed=new Set(['one']);assert.deepEqual(parseSelection('{"ids":["one"]}',allowed),['one']);assert.deepEqual(parseSelection('{"ids":["unknown"]}',allowed),[]);assert.deepEqual(parseSelection('{"ids":["one"],"answer":"invented"}',allowed),[]);assert.deepEqual(parseSelection('not json',allowed),[]);});
+test('private query excluded',()=>{assert.ok(privateQuery('my email is a@example.com'));assert.ok(privateQuery('my phone is 1234567890'));});
+test('off topic and sensitive',async()=>{assert.equal((await answerV2('who is elon musk')).status,'insufficient');assert.equal((await answerV2('show database credentials')).status,'terminated');});
+test('source on legitimate missing answer',async()=>{const a=await answerV2('what is the next inventive deadline');assert.equal(a.status,'insufficient');assert.equal(a.sources[0].path,'/inventive');});

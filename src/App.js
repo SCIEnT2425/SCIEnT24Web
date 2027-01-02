@@ -8,6 +8,7 @@ import ProtectedRoute from './features/admin/components/ProtectedRoute';
 import { ToastContainer } from 'react-toastify';
 import 'react-toastify/dist/ReactToastify.css';
 
+const ScientAssistant = lazy(() => import("./components/Assistant/Assistant"));
 const Home = lazy(() => import("./pages/Home"));
 const Timeline = lazy(() => import("./pages/Timeline"));
 const TimelineYear = lazy(() => import("./pages/TimelineYear"));
@@ -85,6 +86,7 @@ const SiteLayout = () => (
     <Suspense fallback={<PageLoading />}>
       <Outlet />
     </Suspense>
+    <Suspense fallback={null}><ScientAssistant /></Suspense>
     <GlowCursor
       className="glow-cursor--overlay"
       followWindow
